@@ -1,0 +1,149 @@
+# Yahoo Finance MCP — Watchlist Configuration
+#
+# Each target defines a ticker to monitor.
+# Fields:
+#   alias:          Display name used in tool output
+#   ticker:         Yahoo Finance ticker symbol (e.g. AAPL, BTC-USD, ES=F)
+#   analyst_tags:   Tags for filtering via get_watchlist_updates(tags=[...])
+#   enabled:        true/false — disabled targets are ignored
+#
+# Available tags:
+#   mega_cap     — mega-cap tech / FAANG+
+#   equities     — individual stocks
+#   indices      — market indices (SPX, NDX, DJI, VIX)
+#   crypto       — cryptocurrencies
+#   macro        — macro-sensitive instruments (bonds, DXY, gold)
+#   commodities  — oil, gold, silver, nat gas
+#   futures      — futures contracts
+#   etf          — exchange-traded funds
+#   rates        — treasury yields, bond ETFs
+#   fx           — foreign exchange pairs
+#   sector       — sector ETFs
+#   volatility   — VIX and vol products
+
+targets:
+  # ── Indices ───────────────────────────────────────────────────────
+  - alias: sp500
+    ticker: "^GSPC"
+    analyst_tags: [indices, equities, macro]
+    enabled: true
+
+  - alias: nasdaq
+    ticker: "^IXIC"
+    analyst_tags: [indices, equities, macro]
+    enabled: true
+
+  - alias: dow
+    ticker: "^DJI"
+    analyst_tags: [indices, equities, macro]
+    enabled: true
+
+  - alias: vix
+    ticker: "^VIX"
+    analyst_tags: [indices, volatility, macro]
+    enabled: true
+
+  - alias: russell_2000
+    ticker: "^RUT"
+    analyst_tags: [indices, equities]
+    enabled: true
+
+  # ── Mega-Cap Tech ─────────────────────────────────────────────────
+  - alias: apple
+    ticker: AAPL
+    analyst_tags: [mega_cap, equities]
+    enabled: true
+
+  - alias: microsoft
+    ticker: MSFT
+    analyst_tags: [mega_cap, equities]
+    enabled: true
+
+  - alias: nvidia
+    ticker: NVDA
+    analyst_tags: [mega_cap, equities]
+    enabled: true
+
+  - alias: google
+    ticker: GOOGL
+    analyst_tags: [mega_cap, equities]
+    enabled: true
+
+  - alias: amazon
+    ticker: AMZN
+    analyst_tags: [mega_cap, equities]
+    enabled: true
+
+  - alias: meta
+    ticker: META
+    analyst_tags: [mega_cap, equities]
+    enabled: true
+
+  - alias: tesla
+    ticker: TSLA
+    analyst_tags: [mega_cap, equities]
+    enabled: true
+
+  # ── Crypto ────────────────────────────────────────────────────────
+  - alias: bitcoin
+    ticker: BTC-USD
+    analyst_tags: [crypto, macro]
+    enabled: true
+
+  - alias: ethereum
+    ticker: ETH-USD
+    analyst_tags: [crypto]
+    enabled: true
+
+  - alias: solana
+    ticker: SOL-USD
+    analyst_tags: [crypto]
+    enabled: true
+
+  # ── Macro / Rates ─────────────────────────────────────────────────
+  - alias: 10yr_treasury
+    ticker: "^TNX"
+    analyst_tags: [rates, macro]
+    enabled: true
+
+  - alias: 2yr_treasury
+    ticker: "^IRX"
+    analyst_tags: [rates, macro]
+    enabled: true
+
+  - alias: dollar_index
+    ticker: DX-Y.NYB
+    analyst_tags: [fx, macro]
+    enabled: true
+
+  # ── Commodities ───────────────────────────────────────────────────
+  - alias: gold
+    ticker: GC=F
+    analyst_tags: [commodities, macro]
+    enabled: true
+
+  - alias: crude_oil
+    ticker: CL=F
+    analyst_tags: [commodities, macro]
+    enabled: true
+
+  - alias: silver
+    ticker: SI=F
+    analyst_tags: [commodities]
+    enabled: true
+
+  # ── Sector ETFs ───────────────────────────────────────────────────
+  - alias: tech_etf
+    ticker: XLK
+    analyst_tags: [etf, sector, equities]
+    enabled: true
+
+  - alias: financials_etf
+    ticker: XLF
+    analyst_tags: [etf, sector, equities]
+    enabled: true
+
+  - alias: energy_etf
+    ticker: XLE
+    analyst_tags: [etf, sector, equities]
+    enabled: true
